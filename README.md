@@ -35,6 +35,31 @@ func host start
 
 4. open http://localhost:7071 in browser of choice
 
+## End-to-end happy path
+
+The dedicated Playwright test lives in `e2e/`. It uses English, searches for Paris
+and Lyon, derives a departure that straddles sunset, and verifies the chart,
+duration table, and directions.
+
+```bash
+cd e2e
+npm install
+npx playwright install chromium
+
+# Run against the deployed production app
+npm run test:e2e
+
+# Run against a local Vite server (starts it automatically if needed)
+npm run test:e2e:local
+```
+
+Set `E2E_BASE_URL` to override the target URL. Local runs require the app API to
+be reachable; use the configured production API or start the local Azure Functions
+host with `AZURE_MAPS_API_KEY` as described above.
+
+The E2E run is intended as a manual or scheduled live-service check. It is not
+currently blocking the Azure Pipelines deployment.
+
 ## Licence
 
 [MIT License](https://choosealicense.com/licenses/mit/)
