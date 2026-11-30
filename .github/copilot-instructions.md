@@ -57,6 +57,23 @@ Technical conventions:
 
 ## Build & Development Instructions
 
+### Full stack (`/apphost`)
+
+The preferred local workflow is the .NET Aspire TypeScript AppHost. It starts
+Azurite, the Azure Functions API, `app`, and `site.fr` with fixed local ports:
+
+```bash
+cd apphost
+npm install
+aspire run
+```
+
+Use `MOCKS=maps aspire run` to replace Azure Maps with the local Node.js mock;
+no Azure Maps secret is then required. Aspire process environment variables are
+the source of truth for local configuration and override the checked-in local
+settings and `.env` files without modifying them. See `apphost/README.md` for
+parameters, ports, and mock scenarios.
+
 ### Frontend (`/app`) - Always execute from repo root
 
 **Prerequisites**: Node.js 18+ (tested: npm 11.9.0). Run commands from `/app` directory.
@@ -143,6 +160,7 @@ func host start
 ```
 - Listens on `http://localhost:7071`
 - Requires valid AZURE_MAPS_API_KEY in local.settings.json
+- `AZURE_MAPS_BASE_URL` is optional and defaults to `https://atlas.microsoft.com`
 
 **Project Structure**:
 - `Program.cs`: Dependency injection setup (Application Insights, CORS, Functions configuration)

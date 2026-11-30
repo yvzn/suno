@@ -9,9 +9,36 @@ See [demo website](https://app.directionsoleil.fr/).
 
 ## Run locally
 
-### To run the front-end locally
+### Run the whole stack with Aspire
 
-1. run the following commands
+Install the [Aspire CLI](https://aspire.dev/get-started/install-cli/), Node.js,
+the .NET SDK, and Azure Functions Core Tools, then run:
+
+```bash
+cd apphost
+npm install
+aspire run
+```
+
+This starts Azurite, the Functions API, the app, and the French site using fixed
+local ports. Without mocks, provide the `azure-maps-api-key` Aspire secret:
+
+```bash
+aspire secret set Parameters:azure-maps-api-key "<subscription-key>"
+```
+
+To run without a real Azure Maps key, start the optional local Maps mock:
+
+```bash
+MOCKS=maps aspire run
+```
+
+See [`apphost/README.md`](apphost/README.md) for configuration, ports, mock
+scenarios, and PowerShell commands.
+
+### Run the front-end on its own
+
+Run:
 
 ```bash
 cd app
@@ -19,9 +46,9 @@ npm install
 npm run dev
 ```
 
-2. then open http://localhost:5173 in browser of choice
+Then open http://localhost:5173 in a browser.
 
-### To run the back-end locally
+### Run the back-end on its own
 
 1. copy `local.settings.json.sample` to `local.settings.json`
 2. update `AZURE_MAPS_API_KEY` with an API key for Azure Maps
@@ -33,7 +60,7 @@ dotnet clean && dotnet build
 func host start
 ```
 
-4. open http://localhost:7071 in browser of choice
+4. open http://localhost:7071 in a browser
 
 ## Licence
 
