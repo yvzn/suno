@@ -60,7 +60,7 @@ public class AzureMapsRoute
     public AzureMapsSummary summary { get; set; } = new();
     public ICollection<AzureMapsLeg> legs { get; set; } = Array.Empty<AzureMapsLeg>();
     public ICollection<AzureMapsSection> sections { get; set; } = Array.Empty<AzureMapsSection>();
-    public AzureMapsGuidance guidance { get; set; } = new();
+    public AzureMapsGuidance? guidance { get; set; } = new();
 }
 
 public class AzureMapsDirectionsResponse

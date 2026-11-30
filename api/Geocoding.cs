@@ -11,6 +11,8 @@ public class Geocoding(ILogger<Directions> logger)
 {
 	private static readonly string azureMapsApiKey = Environment.GetEnvironmentVariable("AZURE_MAPS_API_KEY") ?? throw new Exception("AZURE_MAPS_API_KEY not set");
 
+	private static readonly string azureMapsBaseUrl = Environment.GetEnvironmentVariable("AZURE_MAPS_BASE_URL")?.TrimEnd('/') ?? "https://atlas.microsoft.com";
+
 	private static readonly HttpClient httpClient = new();
 
 	private static readonly JsonSerializerOptions jsonSerializerOptions = new() { Converters = { new JsonStringEnumConverter() } };
@@ -28,7 +30,7 @@ public class Geocoding(ILogger<Directions> logger)
 
 		string? language = I18n.GetValidLanguage(req.Query["lang"]);
 
-		var azureMapsApiEndpoint = "https://atlas.microsoft.com/geocode";
+		var azureMapsApiEndpoint = $"{azureMapsBaseUrl}/geocode";
 
 		var requestUrl = new UriBuilder(azureMapsApiEndpoint);
 		var query = System.Web.HttpUtility.ParseQueryString(string.Empty);

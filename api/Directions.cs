@@ -12,6 +12,8 @@ public class Directions(ILogger<Directions> logger)
 {
 	private static readonly string azureMapsApiKey = Environment.GetEnvironmentVariable("AZURE_MAPS_API_KEY") ?? throw new Exception("AZURE_MAPS_API_KEY not set");
 
+	private static readonly string azureMapsBaseUrl = Environment.GetEnvironmentVariable("AZURE_MAPS_BASE_URL")?.TrimEnd('/') ?? "https://atlas.microsoft.com";
+
 	private static readonly HttpClient httpClient = new();
 
 	private static readonly JsonSerializerOptions jsonSerializerOptions = new() { Converters = { new JsonStringEnumConverter() } };
@@ -43,7 +45,7 @@ public class Directions(ILogger<Directions> logger)
 
 		string? language = I18n.GetValidLanguage(req.Query["lang"]);
 
-		string azureMapsApiEndpoint = "https://atlas.microsoft.com/route/directions/json";
+		string azureMapsApiEndpoint = $"{azureMapsBaseUrl}/route/directions/json";
 
 		var requestUrl = new UriBuilder(azureMapsApiEndpoint);
 		var query = System.Web.HttpUtility.ParseQueryString(string.Empty);
@@ -72,14 +74,14 @@ public class Directions(ILogger<Directions> logger)
 
 		var azureMapsResponse = await JsonSerializer.DeserializeAsync<AzureMapsDirectionsResponse>(jsonContent, jsonSerializerOptions);
 
-		if (azureMapsResponse?.routes.Count is not > 0)
+		if (azureMapsResponse?.routes is null || azureMapsResponse.routes.Count is 0)
 		{
 			return new NotFoundObjectResult("Route not found.");
 		}
 
-		var instructions = azureMapsResponse.routes.First().guidance.instructions;
+		var instructions = azureMapsResponse.routes.First().guidance?.instructions;
 
-		if (instructions.Count < 1)
+		if (instructions is null || instructions.Count < 2)
 		{
 			return new NotFoundObjectResult("Route not found.");
 		}
@@ -139,7 +141,7 @@ public class Directions(ILogger<Directions> logger)
 			return instruction.street;
 		}
 
-		if (instruction.roadNumbers.Count > 0)
+		if (instruction.roadNumbers is not null && instruction.roadNumbers.Count > 0)
 		{
 			return string.Join('/', instruction.roadNumbers);
 		}
