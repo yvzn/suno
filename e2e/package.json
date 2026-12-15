@@ -1,0 +1,11 @@
+{
+  "name": "suno-e2e",
+  "private": true,
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:e2e:local": "E2E_LOCAL=1 playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1"
+  }
+}

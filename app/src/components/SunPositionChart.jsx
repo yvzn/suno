@@ -18,7 +18,11 @@ export function SunPositionChart(props) {
                 <figcaption>
                     <Text id="sun.chart.description"></Text>
                 </figcaption>
-                <div id="chart-container">
+                <div
+                    id="chart-container"
+                    role="img"
+                    aria-label="Cumulative durations chart"
+                >
                     <canvas ref={canvasRef} tabIndex={0}>
                         <Text id="sun.chart.altText"></Text>
                     </canvas>
